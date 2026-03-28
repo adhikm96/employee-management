@@ -1,0 +1,145 @@
+= Employee Management Spring REST Docs
+
+== Employee API
+
+Create Api
+
+.description
+include::{snippets}/create-employee-by-hr/request-fields.adoc[]
+
+.request
+include::{snippets}/create-employee-by-hr/http-request.adoc[]
+
+.response for HR role
+include::{snippets}/create-employee-by-hr/http-response.adoc[]
+
+.response for Project Manager role
+include::{snippets}/create-employee-by-project-manager/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/create-employee-by-developer/http-response.adoc[]
+
+Employee By Id
+
+.request
+include::{snippets}/employee-by-id-by-project-manager/http-request.adoc[]
+
+.response for Project Manager role
+include::{snippets}/employee-by-id-by-project-manager/http-response.adoc[]
+
+.response for HR role
+include::{snippets}/employee-by-id-by-hr/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/employee-by-id-by-developer/http-response.adoc[]
+
+Profile Api
+
+.request
+include::{snippets}/employee-profile/http-request.adoc[]
+
+.response
+include::{snippets}/employee-profile/http-response.adoc[]
+
+Employee List Api
+
+.optional parameters
+include::{snippets}/get-employees-by-project-manager/query-parameters.adoc[]
+
+.request
+include::{snippets}/get-employees-by-project-manager/http-request.adoc[]
+
+.response for Project Manager role
+include::{snippets}/get-employees-by-project-manager/http-response.adoc[]
+
+.response for HR role
+include::{snippets}/get-employees-by-hr/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/get-employees-by-developer/http-response.adoc[]
+
+Evaluate Api
+
+.description
+include::{snippets}/employee-evaluate-by-hr/request-fields.adoc[]
+
+.request
+include::{snippets}/employee-evaluate-by-hr/http-request.adoc[]
+
+.response for HR role
+include::{snippets}/employee-evaluate-by-hr/http-response.adoc[]
+
+.response for Project Manager role
+include::{snippets}/employee-evaluate-by-project-manager/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/employee-evaluate-by-developer/http-response.adoc[]
+
+== Project API
+
+Create Api
+
+.description
+include::{snippets}/create-project-by-project-manager/request-fields.adoc[]
+
+.request
+include::{snippets}/create-project-by-project-manager/http-request.adoc[]
+
+.response for Project Manager role
+include::{snippets}/create-project-by-project-manager/http-response.adoc[]
+
+.response for HR role
+include::{snippets}/create-project-by-hr/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/create-project-by-developer/http-response.adoc[]
+
+Project List Api
+
+.optional parameters
+include::{snippets}/get-projects-by-project-manager/query-parameters.adoc[]
+
+.request
+include::{snippets}/get-projects-by-project-manager/http-request.adoc[]
+
+.response for Project Manager role
+include::{snippets}/get-projects-by-project-manager/http-response.adoc[]
+
+.response for HR role
+include::{snippets}/get-projects-by-hr/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/get-projects-by-developer/http-response.adoc[]
+
+== Assignment
+
+Assign Project
+
+.description
+include::{snippets}/assign-project-by-project-manager/request-fields.adoc[]
+
+.request
+include::{snippets}/assign-project-by-project-manager/http-request.adoc[]
+
+.response for Project Manager role
+include::{snippets}/assign-project-by-project-manager/http-response.adoc[]
+
+.response for HR role
+include::{snippets}/assign-project-by-hr/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/assign-project-by-developer/http-response.adoc[]
+
+Un-Assign Project
+
+.request
+include::{snippets}/un-assign-project-by-project-manager/http-request.adoc[]
+
+.response for Project Manager role
+include::{snippets}/un-assign-project-by-project-manager/http-response.adoc[]
+
+.response for HR role
+include::{snippets}/un-assign-project-by-hr/http-response.adoc[]
+
+.response for Developer role
+include::{snippets}/un-assign-project-by-developer/http-response.adoc[]
