@@ -21,7 +21,6 @@ services:
       - "6379:6379"
     restart: unless-stopped
 
-
   app:
     build:
       context: .

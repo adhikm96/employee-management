@@ -9,17 +9,12 @@ import com.employee.management.util.UtilTestService;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.restdocs.AutoConfigureRestDocs;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.restdocs.RestDocumentationExtension;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.transaction.annotation.Transactional;
-import org.testcontainers.containers.MySQLContainer;
-import org.testcontainers.shaded.org.checkerframework.checker.units.qual.C;
 
 import java.time.LocalDate;
 import java.util.Collections;
@@ -28,17 +23,14 @@ import java.util.Collections;
 @AutoConfigureMockMvc
 @AutoConfigureRestDocs(outputDir = "target/generated-snippets")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@Import(MyTestConfiguration.class)
-public class BaseTest {
+@Import(MyDBTestConfiguration.class)
+public class BaseTest extends MyRedisTestConfiguration{
 
     @Autowired
     protected EmployeeRepo employeeRepo;
 
     @Autowired
     protected ProjectRepo projectRepo;
-
-    @Autowired
-    protected MySQLContainer mySQLContainer;
 
     @Autowired
     protected MockMvc mockMvc;

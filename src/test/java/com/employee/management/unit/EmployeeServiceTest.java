@@ -9,17 +9,17 @@ import com.employee.management.enums.Role;
 import com.employee.management.exception.NotFoundException;
 import com.employee.management.repository.EmployeeRepo;
 import com.employee.management.service.EmployeeService;
+import com.employee.management.service.RedisService;
 import com.employee.management.service.SecurityUtils;
 import com.employee.management.utils.ConstantUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockedStatic;
-import org.mockito.Spy;
+import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -48,10 +48,14 @@ public class EmployeeServiceTest {
     @Spy
     private ModelMapper modelMapper;
 
+    @Mock
+    private RedisService redisService;
+
     private static Employee emp;
 
     @BeforeAll
     static void beforeAll() {
+
         emp = new Employee();
         emp.setRole(Role.PROJECT_MANAGER);
         emp.setEmail("test4@gmail.com");
