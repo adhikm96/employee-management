@@ -32,7 +32,7 @@ public class AssignmentService {
     @Transactional
     public String unAssign(AssignmentDto body) {
         if (!employeeRepo.existsById(body.getEmployeeId())) throw new NotFoundException("employee not found");
-        int updated = projectRepo.UpdateAllByIdInAndEmployeeId(body.getProjectIds(), body.getEmployeeId());
+        int updated = projectRepo.updateAllByIdInAndEmployeeId(body.getProjectIds(), body.getEmployeeId());
         if (updated == 0) {
             throw new NotFoundException("projects not found");
         }

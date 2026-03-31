@@ -13,7 +13,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +23,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import static com.employee.management.utils.ConstantUtils.DEFAULT_PAGE_SIZE;
+import static com.employee.management.utils.ConstantUtils.ROLE_PREFIX;
 
 @Service
 @RequiredArgsConstructor
@@ -67,13 +67,11 @@ public class EmployeeService {
     public EmployeeResDto getById(UUID empId) {
         String authEmpRole = SecurityUtils.getCurrentEmployeeRole();
         Optional<Employee> employee = employeeRepo.findById(empId);
-        if (employee.isPresent()){
-            if (authEmpRole != null){
-                if (authEmpRole.equals("ROLE_"+Role.HR.name())){
-                    return modelMapper.map(employee.get(), HrEmployeeResDto.class);
-                } else if (authEmpRole.equals("ROLE_"+Role.PROJECT_MANAGER.name())) {
-                    return modelMapper.map(employee.get(), PmEmployeeResDto.class);
-                }
+        if (employee.isPresent() && authEmpRole != null){
+            if (authEmpRole.equals(ROLE_PREFIX +Role.HR.name())){
+                return modelMapper.map(employee.get(), HrEmployeeResDto.class);
+            } else if (authEmpRole.equals(ROLE_PREFIX +Role.PROJECT_MANAGER.name())) {
+                return modelMapper.map(employee.get(), PmEmployeeResDto.class);
             }
         }
         throw new NotFoundException("employee not found");
@@ -85,11 +83,11 @@ public class EmployeeService {
         Page<Employee> res = employeeRepo.findAll(EmployeeSpecification.filter(name, role, projectId), paging);
         List<EmployeeResDto> dtoList = new ArrayList<>();
         if (authEmpRole != null){
-            if (authEmpRole.equals("ROLE_"+Role.HR.name())){
+            if (authEmpRole.equals(ROLE_PREFIX +Role.HR.name())){
                 dtoList = res.getContent().stream()
                         .map(emp -> modelMapper.map(emp, HrEmployeeResDto.class))
                         .collect(Collectors.toList());
-            } else if (authEmpRole.equals("ROLE_"+Role.PROJECT_MANAGER.name())) {
+            } else if (authEmpRole.equals(ROLE_PREFIX +Role.PROJECT_MANAGER.name())) {
                 dtoList = res.getContent().stream()
                         .map(emp -> modelMapper.map(emp, PmEmployeeResDto.class))
                         .collect(Collectors.toList());

@@ -30,7 +30,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class AssignmentServiceTest {
+class AssignmentServiceTest {
 
     @Mock
     private ProjectRepo projectRepo;
@@ -80,7 +80,7 @@ public class AssignmentServiceTest {
 
     @Test
     void testAssignmentServiceUnAssignMethod() {
-        when(projectRepo.UpdateAllByIdInAndEmployeeId(any(List.class), any(UUID.class))).thenReturn(1);
+        when(projectRepo.updateAllByIdInAndEmployeeId(any(List.class), any(UUID.class))).thenReturn(1);
         when(employeeRepo.existsById(any(UUID.class))).thenReturn(true);
 
         AssignmentDto dto = new AssignmentDto();
@@ -89,7 +89,7 @@ public class AssignmentServiceTest {
         String result = assignmentService.unAssign(dto);
         assertEquals(ConstantUtils.OK, result);
 
-        when(projectRepo.UpdateAllByIdInAndEmployeeId(any(List.class), any(UUID.class))).thenReturn(0);
+        when(projectRepo.updateAllByIdInAndEmployeeId(any(List.class), any(UUID.class))).thenReturn(0);
         NotFoundException exception1 = assertThrows(NotFoundException.class, () -> {
             assignmentService.unAssign(dto);
         });

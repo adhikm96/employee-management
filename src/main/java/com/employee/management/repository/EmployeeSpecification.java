@@ -5,6 +5,8 @@ import com.employee.management.enums.Role;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.ArrayList;
@@ -12,7 +14,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class EmployeeSpecification {
+
 
     public static Specification<Employee> filter(Optional<String> name, Optional<Role> role, Optional<UUID> projectId) {
         return (root, query, cb) -> {

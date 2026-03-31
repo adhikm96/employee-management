@@ -3,7 +3,6 @@ package com.employee.management.unit;
 import com.employee.management.dto.employee.EmployeeCreateDto;
 import com.employee.management.dto.employee.EmployeeEvaluateDto;
 import com.employee.management.dto.employee.EmployeeResDto;
-import com.employee.management.dto.employee.HrEmployeeResDto;
 import com.employee.management.entity.Employee;
 import com.employee.management.enums.Role;
 import com.employee.management.exception.NotFoundException;
@@ -15,11 +14,12 @@ import com.employee.management.utils.ConstantUtils;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.*;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockedStatic;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import static com.employee.management.utils.ConstantUtils.ROLE_PREFIX;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
@@ -37,7 +38,7 @@ import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class EmployeeServiceTest {
+class EmployeeServiceTest {
 
     @Mock
     private EmployeeRepo employeeRepo;
@@ -106,7 +107,7 @@ public class EmployeeServiceTest {
     void testEmployeeServiceGetByIdMethod() {
         when(employeeRepo.findById(any(UUID.class))).thenReturn(Optional.ofNullable(emp));
         try (MockedStatic<SecurityUtils> mocked = mockStatic(SecurityUtils.class)) {
-            mocked.when(SecurityUtils::getCurrentEmployeeRole).thenReturn("ROLE_" + Role.HR);
+            mocked.when(SecurityUtils::getCurrentEmployeeRole).thenReturn(ROLE_PREFIX + Role.HR);
             EmployeeResDto result = employeeService.getById(UUID.fromString("c30c8e28-2bcc-465c-8b02-f1243142db40"));
             assertEquals(emp.getName(), result.getName());
 
@@ -132,7 +133,7 @@ public class EmployeeServiceTest {
         when(employeeRepo.findAll((Specification<Employee>) any(), any(Pageable.class))).thenReturn(mockPage);
 
         try (MockedStatic<SecurityUtils> mocked = mockStatic(SecurityUtils.class)) {
-            mocked.when(SecurityUtils::getCurrentEmployeeRole).thenReturn("ROLE_" + Role.HR);
+            mocked.when(SecurityUtils::getCurrentEmployeeRole).thenReturn(ROLE_PREFIX + Role.HR);
             Page<EmployeeResDto> result = employeeService.getEmployees(name, role, projectId, pageSize, pageNumber);
 
             assertEquals(1, result.getContent().size());
@@ -165,7 +166,7 @@ public class EmployeeServiceTest {
         when(employeeRepo.findById(any(UUID.class))).thenReturn(Optional.ofNullable(emp));
         try (MockedStatic<SecurityUtils> mocked = mockStatic(SecurityUtils.class)) {
             mocked.when(SecurityUtils::getCurrentEmployeeEmail).thenReturn(emp.getEmail());
-            mocked.when(SecurityUtils::getCurrentEmployeeRole).thenReturn("ROLE_" + Role.HR);
+            mocked.when(SecurityUtils::getCurrentEmployeeRole).thenReturn(ROLE_PREFIX + Role.HR);
 
             EmployeeResDto result1 = employeeService.getById(UUID.fromString("c30c8e28-2bcc-465c-8b02-f1243142db40"));
             assertEquals(emp.getName(), result1.getName());

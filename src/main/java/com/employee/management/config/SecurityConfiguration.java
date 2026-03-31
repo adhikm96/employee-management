@@ -15,6 +15,8 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import java.util.Collections;
 
+import static com.employee.management.utils.ConstantUtils.ROLE_PREFIX;
+
 @Configuration
 @RequiredArgsConstructor
 @EnableMethodSecurity
@@ -38,7 +40,7 @@ public class SecurityConfiguration {
         converter.setJwtGrantedAuthoritiesConverter(jwt -> {
             String email = jwt.getClaimAsString("email");
             String role = employeeService.getRoleByEmail(email);
-            return Collections.singleton(new SimpleGrantedAuthority("ROLE_" + role));
+            return Collections.singleton(new SimpleGrantedAuthority(ROLE_PREFIX + role));
         });
         return converter;
     }

@@ -8,6 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Service;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import static com.employee.management.utils.ConstantUtils.ROLE_PREFIX;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 
 
@@ -22,7 +23,7 @@ public class UtilTestService {
                 .with(jwt()
                         .jwt(jwt -> jwt
                                 .claim("email", employee.getEmail()))
-                        .authorities(new SimpleGrantedAuthority("ROLE_"+employee.getRole().name()))
+                        .authorities(new SimpleGrantedAuthority(ROLE_PREFIX +employee.getRole().name()))
                 )
                 .content(objectMapper.writeValueAsString(body));
     }
@@ -32,7 +33,7 @@ public class UtilTestService {
                 .with(jwt()
                         .jwt(jwt -> jwt
                                 .claim("email", employee.getEmail()))
-                        .authorities(new SimpleGrantedAuthority("ROLE_"+employee.getRole().name()))
+                        .authorities(new SimpleGrantedAuthority(ROLE_PREFIX +employee.getRole().name()))
                 );
     }
 }
