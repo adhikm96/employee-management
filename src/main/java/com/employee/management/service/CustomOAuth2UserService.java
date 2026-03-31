@@ -15,7 +15,7 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequest, OAuth2User> {
 
-    private final EmployeeRepo employeeRepo;
+    private final EmployeeService employeeService;
 
     @Override
     public OAuth2User loadUser(OAuth2UserRequest userRequest) {
@@ -23,7 +23,7 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
 
         String email = user.getAttribute("email");
 
-        String role = employeeRepo.findRoleByEmail(email);
+        String role = employeeService.getRoleByEmail(email);
 
         // Set role as authority
         SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + role);

@@ -13,6 +13,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,13 +32,20 @@ public class EmployeeService {
     private final EmployeeRepo employeeRepo;
     private final ModelMapper modelMapper;
 
+    private final RedisService redisService;
+
     public Employee getEmployeeByEmail(String email){
         return employeeRepo.findByEmail(email)
                 .orElseThrow(() -> new NotFoundException("Employee not registered in the system"));
     }
 
     public String getRoleByEmail(String email){
-        return employeeRepo.findRoleByEmail(email);
+        String role = redisService.getEmpRole(email);
+        if (role != null && !role.isBlank()) return role;
+
+        String dbRole = employeeRepo.findRoleByEmail(email);
+        if (dbRole != null && !dbRole.isBlank()) redisService.setEmpRole(email, dbRole);
+        return dbRole;
     }
 
     public EmployeeResDto create(EmployeeCreateDto body) {
@@ -51,6 +59,8 @@ public class EmployeeService {
         employee.setPosition(body.getPosition());
         employee.setRecruitmentDate(body.getRecruitmentDate());
         employeeRepo.save(employee);
+
+        redisService.setEmpRole(employee.getEmail(), employee.getRole().name());
         return modelMapper.map(employee, EmployeeResDto.class);
     }
 
