@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: test-employee-management
+data:
+  SPRING_PROFILES_ACTIVE: test
+
+  # Database
+  MYSQL_DATABASE: employee_management
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/employee_management
+  SPRING_DATASOURCE_USERNAME: root
+
+  # JPA
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+  # Redis
+  SPRING_DATA_REDIS_HOST: redis
+  SPRING_DATA_REDIS_PORT: "6379"
+
+  # Kafka
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092

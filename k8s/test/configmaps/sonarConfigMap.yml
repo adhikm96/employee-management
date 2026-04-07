@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sonar-config
+  namespace: test-employee-management
+data:
+  SONAR_JDBC_URL: jdbc:postgresql://sonarqube-db:5432/sonarqube

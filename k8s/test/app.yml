@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-management-app
+  namespace: test-employee-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: employee-management-app
+  template:
+    metadata:
+      labels:
+        app: employee-management-app
+    spec:
+      containers:
+        - name: employee-management-app
+          image: 8421246434/employee-management:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: root-user
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: root-password
+            - name: SPRING_DATA_REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: password
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: employee-management-app
+  namespace: test-employee-management
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: employee-management-app
